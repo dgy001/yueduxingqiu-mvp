@@ -1,0 +1,286 @@
+/* You can add global styles here if needed, but Element Plus handles a lot. */
+/* For example, if you didn't want to style body/html in App.vue */ 
+
+/* 引入极简留白设计系统 */
+@import './design-system.css';
+
+/* 全局样式优化 */
+body, html, #app { 
+  margin: 0; 
+  padding: 0; 
+  height: 100%; 
+  font-family: var(--font-family-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Element Plus 组件样式覆盖 - 符合极简设计规范 */
+
+/* 卡片组件优化 */
+.el-card {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+  transition: all var(--transition-normal);
+}
+
+.el-card:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.el-card__header {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border-light);
+  background-color: var(--color-bg-primary);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.el-card__body {
+  padding: var(--spacing-xl);
+}
+
+/* 按钮组件优化 */
+.el-button {
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+}
+
+.el-button--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.el-button--primary:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.el-button--large {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-lg);
+}
+
+/* 输入框组件优化 */
+.el-input__wrapper {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  transition: all var(--transition-fast);
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--color-border-dark);
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-lighter);
+}
+
+/* 对话框组件优化 */
+.el-dialog {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-medium);
+}
+
+.el-dialog__header {
+  padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.el-dialog__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.el-dialog__body {
+  padding: var(--spacing-xl);
+}
+
+/* 表单组件优化 */
+.el-form-item__label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 消息提示优化 */
+.el-message {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+}
+
+/* 骨架屏优化 */
+.el-skeleton__item {
+  background: linear-gradient(90deg, var(--color-bg-tertiary) 25%, var(--color-bg-secondary) 50%, var(--color-bg-tertiary) 75%);
+}
+
+/* 空状态优化 */
+.el-empty {
+  padding: var(--spacing-xxl);
+}
+
+.el-empty__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+/* 进度条优化 */
+.el-progress-bar__outer {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-tertiary);
+}
+
+.el-progress-bar__inner {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+}
+
+/* 标签优化 */
+.el-tag {
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: var(--font-weight-medium);
+}
+
+/* 描述列表优化 */
+.el-descriptions {
+  border-radius: var(--radius-md);
+}
+
+.el-descriptions__header {
+  margin-bottom: var(--spacing-md);
+}
+
+.el-descriptions__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 图片组件优化 */
+.el-image {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* 警告提示优化 */
+.el-alert {
+  border-radius: var(--radius-md);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.el-alert--info {
+  background-color: rgba(24, 144, 255, 0.1);
+  color: var(--color-info);
+}
+
+.el-alert--success {
+  background-color: rgba(82, 196, 26, 0.1);
+  color: var(--color-success);
+}
+
+.el-alert--warning {
+  background-color: rgba(250, 173, 20, 0.1);
+  color: var(--color-warning);
+}
+
+.el-alert--error {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: var(--color-error);
+}
+
+/* 折叠过渡优化 */
+.el-collapse-transition {
+  transition: all var(--transition-normal);
+}
+
+/* 菜单组件优化 */
+.el-menu {
+  border: none;
+}
+
+.el-menu-item {
+  border-radius: var(--radius-md);
+  margin: 0 var(--spacing-xs);
+  transition: all var(--transition-fast);
+}
+
+.el-menu-item:hover {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+
+.el-menu-item.is-active {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+  border-bottom: none;
+}
+
+/* 头像组件优化 */
+.el-avatar {
+  border: 2px solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.el-avatar:hover {
+  border-color: var(--color-primary);
+}
+
+/* 数字输入框优化 */
+.el-input-number {
+  border-radius: var(--radius-md);
+}
+
+.el-input-number__decrease,
+.el-input-number__increase {
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.el-input-number__decrease:hover,
+.el-input-number__increase:hover {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .el-dialog {
+    margin: var(--spacing-md);
+    width: calc(100% - var(--spacing-xl));
+  }
+  
+  .el-card__header,
+  .el-card__body,
+  .el-dialog__header,
+  .el-dialog__body {
+    padding: var(--spacing-lg);
+  }
+} 

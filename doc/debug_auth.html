@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>认证调试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; border-radius: 4px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>认证状态调试</h1>
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        // 检查认证状态
+        const token = localStorage.getItem('token');
+        const user = localStorage.getItem('user');
+        
+        log('Token存在: ' + (token ? '是' : '否'), token ? 'success' : 'error');
+        log('User存在: ' + (user ? '是' : '否'), user ? 'success' : 'error');
+        
+        if (token) {
+            log('Token: ' + token.substring(0, 20) + '...');
+        }
+        
+        if (user) {
+            try {
+                const userObj = JSON.parse(user);
+                log('用户名: ' + userObj.username);
+                log('角色: ' + userObj.role);
+                log('班级ID: ' + (userObj.class_id || '未设置'));
+            } catch (e) {
+                log('用户数据解析错误: ' + e.message, 'error');
+            }
+        }
+        
+        // 测试API调用
+        if (token) {
+            log('正在测试API调用...');
+            
+            fetch('/api/books', {
+                headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                log('API响应状态: ' + response.status, response.ok ? 'success' : 'error');
+                return response.json();
+            })
+            .then(data => {
+                log('API响应数据: ' + JSON.stringify(data, null, 2));
+                
+                if (Array.isArray(data)) {
+                    log('书籍数量: ' + data.length, 'success');
+                    data.forEach((book, index) => {
+                        log(`书籍${index + 1}: ${book.title}, 阅读次数: ${book.reading_count || 0}, 读者: ${JSON.stringify(book.readers || [])}`);
+                    });
+                }
+            })
+            .catch(error => {
+                log('API调用错误: ' + error.message, 'error');
+            });
+        } else {
+            log('无法测试API - 没有认证令牌', 'error');
+        }
+    </script>
+</body>
+</html> 

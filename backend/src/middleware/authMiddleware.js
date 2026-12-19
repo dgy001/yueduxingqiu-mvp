@@ -7,7 +7,7 @@ const authMiddleware = (req, res, next) => {
     if (authHeader && authHeader.startsWith('Bearer ')) {
         const token = authHeader.split(' ')[1];
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
             req.user = decoded; // Add user payload to request object
             next();
         } catch (error) {
@@ -19,4 +19,4 @@ const authMiddleware = (req, res, next) => {
     }
 };
 
-module.exports = authMiddleware; 
+module.exports = authMiddleware;

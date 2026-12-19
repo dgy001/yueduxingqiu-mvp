@@ -16,7 +16,7 @@ function initializeBattleSocket(io) {
         }
 
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
             socket.userId = decoded.userId;
             next();
         } catch (err) {

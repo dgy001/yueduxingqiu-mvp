@@ -15,7 +15,7 @@ class BattleService {
         }
 
         return new Promise((resolve, reject) => {
-            this.socket = io('http://localhost:3000/battle', {
+            this.socket = io('http://127.0.0.1:3000/battle', {
                 auth: {
                     token
                 }

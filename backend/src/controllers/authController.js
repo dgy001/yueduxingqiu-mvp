@@ -50,7 +50,7 @@ exports.login = (req, res) => {
         
         const token = jwt.sign(
             { userId: user.id, username: user.username, role: user.role },
-            process.env.JWT_SECRET || 'your-secret-key',
+            process.env.JWT_SECRET,
             { expiresIn: '24h' }
         );
         
@@ -64,4 +64,4 @@ exports.login = (req, res) => {
             }
         });
     });
-}; 
+};

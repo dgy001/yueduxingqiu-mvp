@@ -1,4 +1,8 @@
 require('dotenv').config();
+// One per-process fallback shared by HTTP and Socket.IO. No shared demo secret.
+if (!process.env.JWT_SECRET) {
+    process.env.JWT_SECRET = require('node:crypto').randomBytes(32).toString('hex');
+}
 const express = require('express');
 const cors = require('cors');
 const http = require('http');
@@ -48,6 +52,6 @@ app.get('/', (req, res) => {
 initializeBattleSocket(io);
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
     console.log(`Server running on port ${PORT}`);
-}); 
+});
